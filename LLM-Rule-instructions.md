@@ -8,6 +8,7 @@ This is a pastable instruction set for AI tools like **cursor or windsurf** how 
 
 ```md
 Use the plugin development boilerplate when the users asks to update a current plugin and especially if the user requests to create a new plugin.
+Always fetch [README.md](https://github.com/JUVOJustin/wordpress-plugin-boilerplate/blob/main/README.md) to understand how to work with it before suggesting any commands or changes.
 
 * **Upstream Repository:** [https://github.com/JUVOJustin/wordpress-plugin-boilerplate](https://github.com/JUVOJustin/wordpress-plugin-boilerplate)
 

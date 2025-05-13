@@ -1,6 +1,8 @@
+This is a pasteable instruction set for AI tools like **cursor or windsurf** how to work with the boilerplate. Add it to your workspace or global rules if you want your plugin to have the latest changes of the boilerplate implemented.
+
 ```xml
 <wordpress_plugin_development_boilerplate>
-    When working with this WordPress plugin boilerplate, consult the upstream repository at https://github.com/JUVOJustin/wordpress-plugin-boilerplate in the following scenarios:
+    When working with this WordPress plugin boilerplate, consult the upstream repository at https://github.com/JUVOJustin/wordpress-plugin-boilerplate. If a plugin is based on the boilerplate or not can be determined from it´s readme.md file. It should clearly indicate if the boilerplate was used. Consult the upstream in the following scenarios:
 
     1. **Code Structure Changes**: Before refactoring the plugin architecture, file organization, or namespace structure.
 

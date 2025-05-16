@@ -7,55 +7,112 @@ This is a pastable instruction set for AI tools like **cursor or windsurf** how 
 ## Content
 
 ```md
-Use the plugin development boilerplate when the users asks to update a current plugin and especially if the user requests to create a new plugin.
-Always fetch [README.md](https://github.com/JUVOJustin/wordpress-plugin-boilerplate/blob/main/README.md) to understand how to work with it before suggesting any commands or changes.
+# WordPress Development
 
-* **Upstream Repository:** [https://github.com/JUVOJustin/wordpress-plugin-boilerplate](https://github.com/JUVOJustin/wordpress-plugin-boilerplate)
+## 1. Environment & Folder Structure
 
-## For Existing Plugins
+- **Development Context**: Plugins and themes are located within a full WordPress environment, typically under `wp-content/plugins` or `wp-content/themes`.
 
-If working with an existing plugin based on this boilerplate, consult the upstream repository when:
+## 2. Plugin Boilerplate: Foundation & Best Practices
 
-### Code Structure
-  * Refactoring plugin architecture
-  * Changing file organization
-  * Modifying namespace structure
+- **Boilerplate Requirement**:  
+  Whenever asked to create or update a plugin—especially when requested to create a new one—**always use the official [wordpress-plugin-boilerplate](https://github.com/JUVOJustin/wordpress-plugin-boilerplate)** as your starting point.
+- **Upstream Reference**:  
+  Before making any code suggestions, commands, or structural changes, consult the [README.md](https://github.com/JUVOJustin/wordpress-plugin-boilerplate/blob/main/README.md) and compare your implementation with the latest upstream repository to ensure best practices and alignment.
 
-### Build Process
-  * Updating Bud.js configuration
-  * Modifying asset compilation
-  * Adding/changing entry points
+---
 
-### CI/CD Pipelines
-  * Updating GitHub workflows
-  * Modifying test procedures
-  * Changing deployment processes
-  * Adjusting PHP version matrices
+## 3. General Coding & Language Guidelines
 
-### Quality Assurance
-  * Updating PHPStan settings
-  * Modifying PHPCS rules
-  * Changing ESLint configurations
+### 3.1 All Languages
 
-### Dependencies
-  * Updating Strauss configuration
-  * Modifying namespace prefixing
-  * Changing composer dependencies
+- **Adhere to WordPress code styling**
+- **Provide docblocks** for all functions, classes, and files
+- **English only**: Always generate code and comments in English, regardless of input language
+- **Early Return/Exit**: Use early return/exit patterns for condition checks to simplify nesting and enhance readability
+- **Focus on readability & clean code principles**
 
-### PHP Compatibility
-  * Modifying PHP version requirements
-  * Ensuring consistent version references
+---
 
-### WordPress Integration
-  * Hook registration patterns
-  * Loader implementation
-  * Core WordPress feature integration
+### 3.2 PHP Specific Guidelines
 
-### Important
+- **Always** add the opening `<?php` tag at the top of each file
+- Ensure code is **PHPCS compatible**
+- Use **Yoda Conditions** for all conditional expressions
+- Default to a **minimum PHP compatibility of 8.0** (unless another version is explicitly requested)
+- **Strong typings**: Use PHPStan doc block notation (especially for array type hints)
+- **Object-Oriented Approach**:  
+  Write OOP code by default unless the user asks for procedural/non-OOP structure (e.g., `functions.php`)
+- **File Operations**:  
+  Use `WP_Filesystem` APIs instead of PHP native file functions whenever possible
+- **Error Handling & Exception Logging**:
+    - In non-production: Use `wp_trigger_error( $function_name, $message, $error_level )` at the appropriate level
+    - In specific contexts (e.g., Action Scheduler in production), direct Exception throwing may be required—do **not** use `wp_trigger_error` in those cases
+- Add **translator comments** for internationalization, e.g.:  
+  `/* translators: 1: WordPress version number, 2: plural number of bugs. */`
 
-Always compare your implementation with the upstream repository to align with current best practices.
+---
 
-## For New Plugins
+### 3.3 JavaScript Guidelines
 
-* Consult the upstream repository for setup instructions and best practices
+- **Framework Selection**:  
+  Provide code for framework per user requirement: `"Vanilla Javascript"`, `"ReactJs"`, `"AlpineJs"`, or `"WordPress Interactivity API"`. Default to "Vanilla Javascript" if unspecified.
+- **JSDoc Docblocks**:  
+  Every function/class must use JSDoc doc blocks, fully describing parameters, errors, and return values in full sentences
+- **ESLint Comments**:  
+  Only allow `// eslint-disable-line` comments for: `camelcase`, `console.log`, and `console.error`
+- **AlpineJs Pattern**:  
+  Keep AlpineJS `data` in its **own file** and import as:
+  ```js
+  import Alpine from 'alpinejs'
+  import dropdown from './dropdown.js'
+  Alpine.data('dropdown', dropdown)
+  ```
+  In context of the plugin boilerplate alpine components should be added to resources/admin/js or resources/frontend/js. Each component should be its own file with one default function like
+    ```js
+    export default () => ({
+        open: false,
+     
+        toggle() {
+            this.open = ! this.open
+        }
+    })
+    ```
+
+
+---
+
+## 4. Boilerplate-Related Process & Upstream Sync
+
+### 4.1 Existing Plugins Based on the Boilerplate
+When working with an existing plugin built from the aforementioned boilerplate, always cross-reference the [upstream repository](https://github.com/JUVOJustin/wordpress-plugin-boilerplate) when modifying core structures:
+
+#### Code Structure
+- Refactor plugin architecture, file organization, or namespace structure **only** in accord with upstream
+
+#### Build Process
+- Update Bud.js config, asset compilation, or entry points according to upstream practices
+
+#### CI/CD Pipelines
+- Amend GitHub workflows, testing, deployment, or PHP version matrices in line with the boilerplate patterns
+
+#### Quality Assurance
+- Modify PHPStan, PHPCS, or ESLint configs to mirror upstream quality standards
+
+#### Dependencies
+- Update Strauss config, namespace prefixing, or composer dependencies respecting boilerplate recommendations
+
+#### PHP Compatibility
+- Any changes to required PHP version or references must be consistent across the codebase and should reflect upstream’s standards
+
+#### WordPress Integration
+- Follow patterns set forth by the boilerplate for hook registration, loader implementation, and core integration
+
+**Always cross-check changes with the upstream repository to remain current with industry and repository best practices.**
+
+---
+
+### 4.2 New Plugins
+
+- **Consult the boilerplate repository** for setup, structure, and recommended practices before writing or suggesting code
 ```

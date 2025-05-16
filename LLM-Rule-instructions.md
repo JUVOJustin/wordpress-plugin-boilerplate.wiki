@@ -6,7 +6,7 @@ This is a pastable instruction set for AI tools like **cursor or windsurf** how 
 
 ## Content
 
-```md
+````md
 # WordPress Development
 
 ## 1. Environment & Folder Structure
@@ -115,4 +115,4 @@ When working with an existing plugin built from the aforementioned boilerplate, 
 ### 4.2 New Plugins
 
 - **Consult the boilerplate repository** for setup, structure, and recommended practices before writing or suggesting code
-```
+````

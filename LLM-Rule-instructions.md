@@ -16,7 +16,7 @@ This is a pastable instruction set for AI tools like **cursor or windsurf** how 
 ## 2. Plugin Boilerplate: Foundation & Best Practices
 
 - **Boilerplate Requirement**:  
-  Whenever asked to create or update a plugin—especially when requested to create a new one—**always use the official [wordpress-plugin-boilerplate](https://github.com/JUVOJustin/wordpress-plugin-boilerplate)** as your starting point.
+  Whenever asked to create or update a plugin—especially when requested to create a new one—**always use the official [wordpress-plugin-boilerplate](https://github.com/JUVOJustin/wordpress-plugin-boilerplate)** as your starting point. Use the github mcp to fetch the repo if possible.
 - **Upstream Reference**:  
   Before making any code suggestions, commands, or structural changes, consult the [README.md](https://github.com/JUVOJustin/wordpress-plugin-boilerplate/blob/main/README.md) and compare your implementation with the latest upstream repository to ensure best practices and alignment.
 
@@ -86,6 +86,7 @@ This is a pastable instruction set for AI tools like **cursor or windsurf** how 
 
 ### 4.1 Existing Plugins Based on the Boilerplate
 When working with an existing plugin built from the aforementioned boilerplate, always cross-reference the [upstream repository](https://github.com/JUVOJustin/wordpress-plugin-boilerplate) when modifying core structures:
+The [README.md](https://github.com/JUVOJustin/wordpress-plugin-boilerplate/blob/main/README.md) contains additional instructions for each section of the process.
 
 #### Code Structure
 - Refactor plugin architecture, file organization, or namespace structure **only** in accord with upstream
@@ -103,10 +104,11 @@ When working with an existing plugin built from the aforementioned boilerplate, 
 - Update Strauss config, namespace prefixing, or composer dependencies respecting boilerplate recommendations
 
 #### PHP Compatibility
+- README.md contains infos how to update the php version
 - Any changes to required PHP version or references must be consistent across the codebase and should reflect upstream’s standards
 
 #### WordPress Integration
-- Follow patterns set forth by the boilerplate for hook registration, loader implementation, and core integration
+- Follow patterns set forth by the boilerplate for hook registration, loader implementation, and core integration as described in the README.md
 
 **Always cross-check changes with the upstream repository to remain current with industry and repository best practices.**
 

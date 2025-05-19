@@ -127,5 +127,5 @@ The [README.md](https://github.com/JUVOJustin/wordpress-plugin-boilerplate/blob/
 # Prompt / Workflow Examples
 ## Run quality tools
 ```md
-Run phpcbf, phpcs and phpstan from the plugins composer.json. Fix upcomming issues.
+Run phpcbf and phpstan from the plugins composer.json. Fix upcomming issues. If phpcbf reports remaining errors fix them too. Aftwerwards ask again if open warnings should also be fixed.
 ```

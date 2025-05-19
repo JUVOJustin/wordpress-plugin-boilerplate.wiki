@@ -1,3 +1,4 @@
+# Rule instructions
 This is a pastable instruction set for AI tools like **cursor or windsurf** how to work with the boilerplate. Add it as workspace rule.
 
 ## Configuration
@@ -122,3 +123,9 @@ The [README.md](https://github.com/JUVOJustin/wordpress-plugin-boilerplate/blob/
 
 - **Consult the boilerplate repository** for setup, structure, and recommended practices before writing or suggesting code
 ````
+
+# Prompt / Workflow Examples
+## Run quality tools
+```md
+Run phpcbf, phpcs and phpstan from the plugins composer.json. Fix upcomming issues.
+```

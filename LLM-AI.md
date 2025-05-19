@@ -122,6 +122,28 @@ The [README.md](https://github.com/JUVOJustin/wordpress-plugin-boilerplate/blob/
 ### 4.2 New Plugins
 
 - **Consult the boilerplate repository** for setup, structure, and recommended practices before writing or suggesting code
+---
+
+## 5 Debugging & Quality Assurance
+
+### Static code analysis (PHPStan)
+Third-party class errors: When PHPStan reports "Class not found" or "unknown class" errors for third-party plugins or themes, add specific ignore patterns to the ignoreErrors section in phpstan.neon:
+ignoreErrors:
+```neon
+ignoreErrors:
+    # Ignore specific third-party class errors with descriptive comments
+    - '#.*(unknown class|invalid type|call to method .* on an unknown class) AC\\ListScreen.*#' # Admin Columns Pro classes
+    - '#.*(unknown class|invalid type|call to method .* on an unknown class) ExtendedPlugin\\ClassName.*#' # Other plugin example
+```
+**Create patterns that:**
+- Cover all error variations (unknown class, invalid type, method calls)
+- Are specific enough to target only intended classes
+- Include comments explaining which plugin/theme the ignored class belongs to
+
+**When to add exceptions:**
+- Only ignore errors for legitimate third-party dependencies
+- Document each pattern with a comment indicating the source plugin/theme
+- Group related patterns for the same plugin together
 ````
 
 # Prompt / Workflow Examples

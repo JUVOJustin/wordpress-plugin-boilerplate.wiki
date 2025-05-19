@@ -50,7 +50,11 @@ This is a pastable instruction set for AI tools like **cursor or windsurf** how 
     - In specific contexts (e.g., Action Scheduler in production), direct Exception throwing may be required—do **not** use `wp_trigger_error` in those cases
 - Add **translator comments** for internationalization, e.g.:  
   `/* translators: 1: WordPress version number, 2: plural number of bugs. */`
-
+- When working with times use DateTime or preferably DateTimeImmutable instances.
+    - current_datetime() retrieves current moment of time as DateTimeImmutable object.
+    - get_post_datetime() retrieves post time as DateTimeImmutable object.
+    - get_post_timestamp() retrieves post time as Unix timestamp.
+    - wp_date( string $format, int $timestamp = null, DateTimeZone $timezone = null ): string|false . Timestamp is the curent time by default. Timezone defaults to timezone from site settings.
 ---
 
 ### 3.3 JavaScript Guidelines

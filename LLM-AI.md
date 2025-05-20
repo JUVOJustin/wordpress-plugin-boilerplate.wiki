@@ -127,6 +127,7 @@ The [README.md](https://github.com/JUVOJustin/wordpress-plugin-boilerplate/blob/
 ## 5 Debugging & Quality Assurance
 
 ### Static code analysis (PHPStan)
+#### Third party classes
 Third-party class errors: When PHPStan reports "Class not found" or "unknown class" errors for third-party plugins or themes, add specific ignore patterns to the ignoreErrors section in phpstan.neon:
 ignoreErrors:
 ```neon
@@ -144,6 +145,18 @@ ignoreErrors:
 - Only ignore errors for legitimate third-party dependencies
 - Document each pattern with a comment indicating the source plugin/theme
 - Group related patterns for the same plugin together
+
+#### WordPress Rest API Typings
+PHPStan cannot know the valid request parameters defined in your schema. Therefore, we always have to let PHPStan know which parameters are available. Like this
+
+```php
+/**
+ * @param WP_REST_Request $request Full details about the request.
+ * @return WP_REST_Response|WP_Error Response object on success, WP_Error object on failure.
+ *
+ * @phpstan-param WP_REST_Request<array{post?: int, orderby?: string}> $request
+ */
+```
 ````
 
 # Prompt / Workflow Examples

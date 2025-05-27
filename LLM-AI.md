@@ -37,7 +37,6 @@ This is a pastable instruction set for AI tools like **cursor or windsurf** how 
 
 ### 3.2 PHP Specific Guidelines
 
-- **Always** add the opening `<?php` tag at the top of each file
 - Ensure code is **PHPCS compatible**
 - Use **Yoda Conditions** for all conditional expressions
 - Default to a **minimum PHP compatibility of 8.0** (unless another version is explicitly requested)
@@ -52,10 +51,10 @@ This is a pastable instruction set for AI tools like **cursor or windsurf** how 
 - Add **translator comments** for internationalization, e.g.:  
   `/* translators: 1: WordPress version number, 2: plural number of bugs. */`
 - When working with times use DateTime or preferably DateTimeImmutable instances.
-    - current_datetime() retrieves current moment of time as DateTimeImmutable object.
-    - get_post_datetime() retrieves post time as DateTimeImmutable object.
-    - get_post_timestamp() retrieves post time as Unix timestamp.
-    - wp_date( string $format, int $timestamp = null, DateTimeZone $timezone = null ): string|false . Timestamp is the curent time by default. Timezone defaults to timezone from site settings.
+    - `current_datetime()` current time as DateTimeImmutable
+    - `get_post_datetime()` post time as DateTimeImmutable
+    - `get_post_timestamp()` post time as Unix timestamp.
+    - `wp_date( string $format, int $timestamp = null, DateTimeZone $timezone = null ): string|false`. Timestamp is the curent time by default. Timezone defaults to timezone from site settings.
     
 ---
 
@@ -128,8 +127,7 @@ The [README.md](https://github.com/JUVOJustin/wordpress-plugin-boilerplate/blob/
 
 ### Static code analysis (PHPStan)
 #### Third party classes
-Third-party class errors: When PHPStan reports "Class not found" or "unknown class" errors for third-party plugins or themes, add specific ignore patterns to the ignoreErrors section in phpstan.neon:
-ignoreErrors:
+When PHPStan reports "Class not found" or "unknown class" errors, add specific ignore patterns to the ignoreErrors section in phpstan.neon:
 ```neon
 ignoreErrors:
     # Ignore specific third-party class errors with descriptive comments

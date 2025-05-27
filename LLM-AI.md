@@ -57,8 +57,8 @@ This is a pastable instruction set for AI tools like **cursor or windsurf** how 
     - get_post_timestamp() retrieves post time as Unix timestamp.
     - wp_date( string $format, int $timestamp = null, DateTimeZone $timezone = null ): string|false . Timestamp is the curent time by default. Timezone defaults to timezone from site settings.
 
-#### 3.2.1 WP_Query Guidelines to improve performance
-When instructed to create or revise queries, use the following best practices to improve performance. When generating code add comments to explain why a query was created the way it was.
+#### 3.2.1 WP_Query Guidelines
+When instructed to create or revise queries, use the following best practices. When generating code add comments to explain why a query was created the way it was.
 Prefer using WP_Query over get_posts() unless the user specifically asks for the latter.
 ##### posts_per_page
    The posts_per_page parameter directly controls the number of posts returned by the query. If you only need one post, set posts_per_page to 1 to reduce unnecessary load.
@@ -94,7 +94,7 @@ $query = new WP_Query([
  ```
 Use when: You don’t need sticky posts interfering with your query, such as in custom feeds or filtered post lists.
 
-##### fields
+##### Controlling returned post fields
 The fields parameter controls which parts of the WP_Post object are returned. If you only need specific data (e.g., just the post IDs), setting this to ‘ids’ can reduce memory usage and improve performance.
 ```php
 $query = new WP_Query([
@@ -141,7 +141,16 @@ If you already have the post ID and only need to retrieve one post, you can bypa
 ```php
 $post = get_post( 123 ); // Retrieve post by ID
  ```
-get_post() is much faster than WP_Query when you’re only querying one post by its ID.
+`get_post()` is much faster than WP_Query when you’re only querying one post by its ID.
+
+##### WPML Support
+When working with WPML multilingual plugin we need to suppress the filters to get posts in all languages. If we do not add the argument posts are only returned in the current language. By default WP_Query returns only posts in the current language.
+```php
+$query = new WP_Query([
+    'post_type'         => 'post',
+    'suppress_filters'  => true, // Required to fetch posts in all languages with WPML
+]);
+ ```
 
 ---
 

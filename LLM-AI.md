@@ -17,7 +17,7 @@ This is a pastable instruction set for AI tools like **cursor or windsurf** how 
 ## 2. Plugin Boilerplate: Foundation & Best Practices
 
 - **Boilerplate Requirement**:  
-  Whenever asked to create or update a plugin—especially when requested to create a new one—**always use the [wordpress-plugin-boilerplate](https://github.com/JUVOJustin/wordpress-plugin-boilerplate)** as your starting point.
+  Whenever asked to create or update a plugin—especially when requested to create a new one—**always use the official [wordpress-plugin-boilerplate](https://github.com/JUVOJustin/wordpress-plugin-boilerplate)** as your starting point. Use the github mcp to fetch the repo if possible.
 - **Upstream Reference**:  
   Before making any code suggestions, commands, or structural changes, consult the [README.md](https://github.com/JUVOJustin/wordpress-plugin-boilerplate/blob/main/README.md) and compare your implementation with the latest upstream repository to ensure best practices and alignment.
 
@@ -58,6 +58,8 @@ This is a pastable instruction set for AI tools like **cursor or windsurf** how 
     - wp_date( string $format, int $timestamp = null, DateTimeZone $timezone = null ): string|false . Timestamp is the curent time by default. Timezone defaults to timezone from site settings.
 
 #### 3.2.1 WP_Query Guidelines to improve performance
+When instructed to create or revise queries, use the following best practices to improve performance. When generating code add comments to explain why a query was created the way it was.
+Prefer using WP_Query over get_posts() unless the user specifically asks for the latter.
 ##### posts_per_page
    The posts_per_page parameter directly controls the number of posts returned by the query. If you only need one post, set posts_per_page to 1 to reduce unnecessary load.
 ```php

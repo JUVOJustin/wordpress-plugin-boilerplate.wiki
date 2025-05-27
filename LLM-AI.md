@@ -59,7 +59,9 @@ This is a pastable instruction set for AI tools like **cursor or windsurf** how 
 
 #### 3.2.1 WP_Query Guidelines
 When instructed to create or revise queries, use the following best practices. When generating code add comments to explain why a query was created the way it was.
-Prefer using WP_Query over get_posts() unless the user specifically asks for the latter.
+- Prefer using WP_Query over get_posts() unless the user specifically asks for the latter.
+- Do not re-set default arguments for the WP_Query
+
 ##### posts_per_page
    The posts_per_page parameter directly controls the number of posts returned by the query. If you only need one post, set posts_per_page to 1 to reduce unnecessary load.
 ```php
@@ -142,6 +144,21 @@ If you already have the post ID and only need to retrieve one post, you can bypa
 $post = get_post( 123 ); // Retrieve post by ID
  ```
 `get_post()` is much faster than WP_Query when you’re only querying one post by its ID.
+
+##### Preloading meta-cache, term-cache and menu-item-cache
+Control whether WordPress preloads metadata, taxonomy terms, and menu item data.
+```php
+$query = new WP_Query([
+    'post_type'               => 'post',
+    'posts_per_page'          => 10,
+    'update_post_meta_cache'  => false,
+    'update_post_term_cache'  => false,
+    'update_menu_item_cache'  => false,
+]);
+ ```
+Use when: You’re only displaying basic post data (like IDs or titles) or intend to fetch metadata or terms later.
+
+Important: update_menu_item_cache should only be enabled when querying nav_menu_item post types. For other post types, leave it disabled to avoid unnecessary overhead.
 
 ##### WPML Support
 When working with WPML multilingual plugin we need to suppress the filters to get posts in all languages. If we do not add the argument posts are only returned in the current language. By default WP_Query returns only posts in the current language.

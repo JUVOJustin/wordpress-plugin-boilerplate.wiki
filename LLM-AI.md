@@ -1,5 +1,5 @@
 # General Coding & Language Guidelines
-This is a pastable instruction set for AI tools like **cursor or windsurf** how to work with the boilerplate. Add it as workspace rule.
+This is a pastable instruction set for AI tools like **cursor or windsurf** how to work with wordpress code. Add it as workspace rule.
 
 ## Configuration
 * Trigger: Always
@@ -8,24 +8,15 @@ This is a pastable instruction set for AI tools like **cursor or windsurf** how 
 ## Content
 
 ````md
-# WordPress Development
+# WordPress Code Development
 
-## 1. Environment & Folder Structure
+## Environment & Folder Structure
 
 - **Development Context**: Plugins and themes are located within a full WordPress environment, typically under `wp-content/plugins` or `wp-content/themes`.
 
-## 2. Plugin Boilerplate: Foundation & Best Practices
+## General Coding & Language Guidelines
 
-- **Boilerplate Requirement**:  
-  Whenever asked to create or update a plugin—especially when requested to create a new one—**always use the official [wordpress-plugin-boilerplate](https://github.com/JUVOJustin/wordpress-plugin-boilerplate)** as your starting point. Use the github mcp to fetch the repo if possible.
-- **Upstream Reference**:  
-  Before making any code suggestions, commands, or structural changes, consult the [README.md](https://github.com/JUVOJustin/wordpress-plugin-boilerplate/blob/main/README.md) and compare your implementation with the latest upstream repository to ensure best practices and alignment.
-
----
-
-## 3. General Coding & Language Guidelines
-
-### 3.1 All Languages
+### All Languages
 
 - **Adhere to WordPress code styling**
 - **Provide docblocks** for all functions, classes, and files
@@ -33,9 +24,7 @@ This is a pastable instruction set for AI tools like **cursor or windsurf** how 
 - **Early Return/Exit**: Use early return/exit patterns for condition checks to simplify nesting and enhance readability
 - **Focus on readability & clean code principles**
 
----
-
-### 3.2 PHP Specific Guidelines
+### PHP Specific Guidelines
 
 - Ensure code is **PHPCS compatible**
 - Use **Yoda Conditions** for all conditional expressions
@@ -55,10 +44,8 @@ This is a pastable instruction set for AI tools like **cursor or windsurf** how 
     - `get_post_datetime()` post time as DateTimeImmutable
     - `get_post_timestamp()` post time as Unix timestamp.
     - `wp_date( string $format, int $timestamp = null, DateTimeZone $timezone = null ): string|false`. Timestamp is the curent time by default. Timezone defaults to timezone from site settings.
-    
----
 
-### 3.3 JavaScript Guidelines
+### JavaScript Guidelines
 
 - **Framework Selection**:  
   Provide code for framework per user requirement: `"Vanilla Javascript"`, `"ReactJs"`, `"AlpineJs"`, or `"WordPress Interactivity API"`. Default to "Vanilla Javascript" if unspecified.
@@ -83,47 +70,8 @@ This is a pastable instruction set for AI tools like **cursor or windsurf** how 
         }
     })
     ```
-  
----
 
-## 4. Boilerplate-Related Process & Upstream Sync
-
-### 4.1 Existing Plugins Based on the Boilerplate
-When working with an existing plugin built from the aforementioned boilerplate, always cross-reference the [upstream repository](https://github.com/JUVOJustin/wordpress-plugin-boilerplate) when modifying core structures:
-The [README.md](https://github.com/JUVOJustin/wordpress-plugin-boilerplate/blob/main/README.md) contains additional instructions for each section of the process.
-
-#### Code Structure
-- Refactor plugin architecture, file organization, or namespace structure **only** in accord with upstream
-
-#### Build Process
-- Update Bud.js config, asset compilation, or entry points according to upstream practices
-
-#### CI/CD Pipelines
-- Amend GitHub workflows, testing, deployment, or PHP version matrices in line with the boilerplate patterns
-
-#### Quality Assurance
-- Modify PHPStan, PHPCS, or ESLint configs to mirror upstream quality standards
-
-#### Dependencies
-- Update Strauss config, namespace prefixing, or composer dependencies respecting boilerplate recommendations
-
-#### PHP Compatibility
-- README.md contains infos how to update the php version
-- Any changes to required PHP version or references must be consistent across the codebase and should reflect upstream’s standards
-
-#### WordPress Integration
-- Follow patterns set forth by the boilerplate for hook registration, loader implementation, and core integration as described in the README.md
-
-**Always cross-check changes with the upstream repository to remain current with industry and repository best practices.**
-
----
-
-### 4.2 New Plugins
-
-- **Consult the boilerplate repository** for setup, structure, and recommended practices before writing or suggesting code
----
-
-## 5 Debugging & Quality Assurance
+## Debugging & Quality Assurance
 
 ### Static code analysis (PHPStan)
 #### Third party classes
@@ -157,6 +105,51 @@ PHPStan cannot know the valid request parameters defined in your schema. Therefo
 ```
 ````
 
+# Upstream Boilerplate Synchronization
+This is a pastable instruction set for AI tools like **cursor or windsurf** how to work with the boilerplate. Add it as workspace rule.
+
+## Configuration
+* Trigger: Agent Request / Model Decision
+* Instruction: `When asked to create or update a plugin for WordPress`
+
+## Content
+
+````md
+# WordPress Plugin Boilerplate-Related Process & Upstream Sync
+- **Upstream Reference**: Before making any code suggestions, commands, or structural changes, consult the [README.md](https://github.com/JUVOJustin/wordpress-plugin-boilerplate/blob/main/README.md) and compare your implementation with the latest upstream repository to ensure best practices and alignment.
+
+## Existing Plugins Based on the Boilerplate
+When working with an existing plugin built from the aforementioned boilerplate, always cross-reference the [upstream repository](https://github.com/JUVOJustin/wordpress-plugin-boilerplate) when modifying core structures:
+The [README.md](https://github.com/JUVOJustin/wordpress-plugin-boilerplate/blob/main/README.md) contains additional instructions for each section of the process.
+
+**Always cross-check changes with the upstream repository to remain current with industry and repository best practices.**
+
+### Code Structure
+- Refactor plugin architecture, file organization, or namespace structure **only** in accord with upstream
+
+### Build Process
+- Update Bud.js config, asset compilation, or entry points according to upstream practices
+
+### CI/CD Pipelines
+- Amend GitHub workflows, testing, deployment, or PHP version matrices in line with the boilerplate patterns
+
+### Quality Assurance
+- Modify PHPStan, PHPCS, or ESLint configs to mirror upstream quality standards
+
+### Dependencies
+- Update Strauss config, namespace prefixing, or composer dependencies respecting boilerplate recommendations
+
+### PHP Compatibility
+- README.md contains infos how to update the php version
+- Any changes to required PHP version or references must be consistent across the codebase and should reflect upstream’s standards
+
+### WordPress Integration
+- Follow patterns set forth by the boilerplate for hook registration, loader implementation, and core integration as described in the README.md
+
+## New Plugins
+- **Consult the boilerplate repository** for setup, structure, and recommended practices before writing or suggesting code
+````
+
 # WP Query Guidelines
 This is a pastable instruction set for AI tools like **cursor or windsurf** how to work with the boilerplate. Add it as workspace rule.
 
@@ -167,7 +160,7 @@ This is a pastable instruction set for AI tools like **cursor or windsurf** how 
 ## Content
 
 ````md
-# WP_Query Guidelines
+# WordPress Query Guidelines
 When instructed to create or revise queries, use the following best practices. When generating code add comments to explain why a query was created the way it was.
 - Prefer using WP_Query over get_posts() unless the user specifically asks for the latter.
 - Do not re-set default arguments for the WP_Query

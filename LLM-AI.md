@@ -288,5 +288,5 @@ Install and configure phpcs/phpcbf like in the upstream repository. Especially c
 
 ## Run quality tools
 ```md
-Run phpcbf and phpstan from the plugins composer.json. Fix upcomming issues. If phpcbf reports remaining errors fix them too. Aftwerwards ask again if open warnings should also be fixed.
+Run phpcs and phpstan from the plugins composer.json. Fix upcomming issues. If phpcs reports issues first run phpcbf to apply autofixing. Fix remaining errors too. Aftwerwards ask again if open warnings should also be fixed.
 ```

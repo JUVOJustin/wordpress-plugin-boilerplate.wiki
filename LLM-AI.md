@@ -281,6 +281,11 @@ $query = new WP_Query([
 ````
 
 # Prompt / Workflow Examples
+## Install PHPCS with boilerplate config
+```md
+Install and configure phpcbf like in the upstream repository. Especially check phpcs.xml, composer.json, .github/workflows. Implement phpcs as additional check in the test-analyse.yml workflow.                                                                                                                       
+```
+
 ## Run quality tools
 ```md
 Run phpcbf and phpstan from the plugins composer.json. Fix upcomming issues. If phpcbf reports remaining errors fix them too. Aftwerwards ask again if open warnings should also be fixed.

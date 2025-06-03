@@ -283,7 +283,7 @@ $query = new WP_Query([
 # Prompt / Workflow Examples
 ## Install PHPCS with boilerplate config
 ```md
-Install and configure phpcbf like in the upstream repository. Especially check phpcs.xml, composer.json, .github/workflows. Implement phpcs as additional check in the test-analyse.yml workflow.                                                                                                                       
+Install and configure phpcs/phpcbf like in the upstream repository. Especially check phpcs.xml, composer.json, .github/workflows. Implement phpcs as additional check in the test-analyse.yml workflow.                                                                                                                       
 ```
 
 ## Run quality tools

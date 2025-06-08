@@ -274,6 +274,21 @@ $query = new WP_Query([
 ````
 
 # Prompt / Workflow Examples
+## Update README.md file
+```md
+Update or create the README.md of the plugin with the updated version of the upstream plugin boilerplate @web https://github.com/JUVOJustin/wordpress-plugin-boilerplate/blob/main/README.md
+
+Update it with everything that is generally applicable such as structure, commands, coding rules etc. . Do not add the "Setup" instructions. 
+
+Check the funcionality of the plugin and update the start of the README file with informations such as:
+- the scope of the plugin
+- functionality specificially built into it
+- Integrations for plugins
+- Rest API endpoints
+- New CLI commands
+- Shortcodes
+```
+
 ## Install PHPCS with boilerplate config
 ```md
 Install and configure phpcs/phpcbf like in the upstream repository. Especially check phpcs.xml, composer.json, .github/workflows. Implement phpcs as additional check in the test-analyse.yml workflow.                                                                                                                       

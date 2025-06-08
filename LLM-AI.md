@@ -276,17 +276,18 @@ $query = new WP_Query([
 # Prompt / Workflow Examples
 ## Update README.md file
 ```md
-Update or create the README.md of the plugin with the updated version of the upstream plugin boilerplate @web https://github.com/JUVOJustin/wordpress-plugin-boilerplate/blob/main/README.md
+Update or create the README.md of the plugin with information from the boilerplate it was originally created with. The upstream can be found here https://github.com/JUVOJustin/wordpress-plugin-boilerplate/blob/main/README.md.
 
-Update it with everything that is generally applicable such as structure, commands, coding rules etc. . Do not add the "Setup" instructions. 
+The Upstreams README.md includes information about the boilerplate that is specific to the initial setup or boilerplate information, as well as information regarding best-practice implementations. This information is not relevant since sin the plugin is already setup. Adjust information to the actual plugins implementation. Update the local README.md with everything that is generally applicable such as structure, commands, coding rules etc.. Never keep the "Setup" instructions for the boilerplate itself.
 
-Check the funcionality of the plugin and update the start of the README file with informations such as:
+Check the funcionality of the plugin with great precision and update the start of the local README.md file with informations such as:
 - the scope of the plugin
 - functionality specificially built into it
 - Integrations for plugins
 - Rest API endpoints
 - New CLI commands
 - Shortcodes
+- Registered Post Types, Taxonomies and if they have a model representation in php.
 ```
 
 ## Install PHPCS with boilerplate config

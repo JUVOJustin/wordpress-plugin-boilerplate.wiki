@@ -105,51 +105,6 @@ PHPStan cannot know the valid request parameters defined in your schema. Therefo
 ```
 ````
 
-# Upstream Boilerplate Synchronization
-This is a pastable instruction set for AI tools like **cursor or windsurf** how to work with the boilerplate. Add it as workspace rule.
-
-## Configuration
-* Trigger: Agent Request / Model Decision
-* Instruction: `When asked to create or update a plugin for WordPress`
-
-## Content
-
-````md
-# WordPress Plugin Boilerplate-Related Process & Upstream Sync
-- **Upstream Reference**: Before making any code suggestions, commands, or structural changes, consult the [README.md](https://github.com/JUVOJustin/wordpress-plugin-boilerplate/blob/main/README.md) and compare your implementation with the latest upstream repository to ensure best practices and alignment.
-
-## Existing Plugins Based on the Boilerplate
-When working with an existing plugin built from the aforementioned boilerplate, always cross-reference the [upstream repository](https://github.com/JUVOJustin/wordpress-plugin-boilerplate) when modifying core structures:
-The [README.md](https://github.com/JUVOJustin/wordpress-plugin-boilerplate/blob/main/README.md) contains additional instructions for each section of the process.
-
-**Always cross-check changes with the upstream repository to remain current with industry and repository best practices.**
-
-### Code Structure
-- Refactor plugin architecture, file organization, or namespace structure **only** in accord with upstream
-
-### Build Process
-- Update Bud.js config, asset compilation, or entry points according to upstream practices
-
-### CI/CD Pipelines
-- Amend GitHub workflows, testing, deployment, or PHP version matrices in line with the boilerplate patterns
-
-### Quality Assurance
-- Modify PHPStan, PHPCS, or ESLint configs to mirror upstream quality standards
-
-### Dependencies
-- Update Strauss config, namespace prefixing, or composer dependencies respecting boilerplate recommendations
-
-### PHP Compatibility
-- README.md contains infos how to update the php version
-- Any changes to required PHP version or references must be consistent across the codebase and should reflect upstream’s standards
-
-### WordPress Integration
-- Follow patterns set forth by the boilerplate for hook registration, loader implementation, and core integration as described in the README.md
-
-## New Plugins
-- **Consult the boilerplate repository** for setup, structure, and recommended practices before writing or suggesting code
-````
-
 # WP Query Guidelines
 This is a pastable instruction set for AI tools like **cursor or windsurf** how to work with the boilerplate. Add it as workspace rule.
 

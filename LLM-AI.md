@@ -25,7 +25,7 @@ You are tasked with updating or creating the README.md file for the WordPress pl
 
 1. First, review the content of the upstream README.md file:
 <upstream_readme>
-[https://raw.githubusercontent.com/JUVOJustin/wordpress-plugin-boilerplate/refs/heads/main/README.md](https://raw.githubusercontent.com/JUVOJustin/wordpress-plugin-boilerplate/refs/heads/main/README.md)
+[README.md](https://raw.githubusercontent.com/JUVOJustin/wordpress-plugin-boilerplate/main/README.md)
 </upstream_readme>
 
 2. Next, examine the current content of the local README.md file (if it exists):
@@ -75,9 +75,48 @@ You are tasked with updating or creating the README.md file for the WordPress pl
 Your final output should only include the updated README content. Do not include any of your analysis or thought process in the final output.
 ```
 
-## Install PHPCS with boilerplate config
+## Install PHPCS/PHPCBF/PHPSTAN with boilerplate config
 ```md
-Install and configure phpcs/phpcbf like in the upstream repository. Especially check phpcs.xml, composer.json, .github/workflows. Implement phpcs as additional check in the test-analyse.yml workflow.                                                                                                                       
+# Goal
+Bring this repository (currently on an older snapshot of the boiler‑plate) in line with the latest upstream coding‑standard and CI configuration.
+
+# Authoritative sources
+Download these files verbatim and treat them as canonical:
+- phpcs.xml
+- phpstan.neon
+- composer.json
+- .github/workflows/test-analyse.yml
+(Direct raw URLs)
+https://raw.githubusercontent.com/JUVOJustin/wordpress-plugin-boilerplate/refs/heads/main/phpcs.xml
+https://raw.githubusercontent.com/JUVOJustin/wordpress-plugin-boilerplate/refs/heads/main/phpstan.neon
+https://raw.githubusercontent.com/JUVOJustin/wordpress-plugin-boilerplate/refs/heads/main/composer.json
+https://raw.githubusercontent.com/JUVOJustin/wordpress-plugin-boilerplate/refs/heads/main/.github/workflows/test-analyse.yml
+
+# Tasks
+1. **Synchronise configuration**
+   • Replace or merge the local counterparts with the downloaded versions, preserving unique local settings but preferring upstream on conflicts.
+2. **Composer**
+   • Ensure `require-dev` lists all tools referenced by the new configs (phpcs/phpcbf, phpstan, custom sniffs, etc.).
+   • Copy every relevant `scripts` entry from the upstream `composer.json` so that shortcuts like `composer phpcs`, `composer phpcbf`, and `composer phpstan` work identically in this repository.
+   • Where a package already exists, upgrade it to the version required upstream.
+3. **GitHub Actions**
+   • In `test-analyse.yml`, add a step that runs `composer phpcs -- --standard=phpcs.xml` and fails on coding‑standard **errors**.
+   • Leave the existing matrix/cache/setup logic untouched.
+4. **Validation**
+   • From a clean checkout, the commands below must exit 0:
+     ```bash
+     composer install
+     composer phpcs
+     composer phpstan
+     ```
+5. **Execute quality tools**
+   • After setup, run each Composer script copied in step 2 to confirm they behave as expected:
+     ```bash
+     composer phpcs
+     composer phpcbf
+     composer phpstan
+     ```
+   • Ensure these scripts are also executed within the CI workflow (where appropriate) and finish without errors.                                                                                                              
 ```
 
 ## Run quality tools

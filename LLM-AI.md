@@ -121,5 +121,9 @@ https://raw.githubusercontent.com/JUVOJustin/wordpress-plugin-boilerplate/refs/h
 
 ## Run quality tools
 ```md
-Run phpcs and phpstan from the plugins composer.json. Fix upcomming issues. If phpcs reports issues first run phpcbf to apply autofixing. Fix remaining errors too. Aftwerwards ask again if open warnings should also be fixed.
+Run phpcs and phpstan from the plugins composer.json if installed and configured. 
+* ALWAYS run commands defined in composer.json to run the tools
+* If phpcs reports issues first run phpcbf to apply autofixing
+* ALWAYS fix Errors
+* DO NOT automatically fix warnings. After fixing the errors ask the user if warnings should be fixed too
 ```
